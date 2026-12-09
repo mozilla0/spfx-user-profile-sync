@@ -1,0 +1,268 @@
+.root {
+  color: "[theme:bodyText, default: #242424]";
+  color: var(--bodyText);
+  font-size: 14px;
+  container-type: inline-size;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subtle {
+  color: "[theme:bodySubtext, default: #5c5c5c]";
+  font-size: 13px;
+}
+
+.card {
+  background: "[theme:white, default: #ffffff]";
+  border: 1px solid "[theme:neutralLight, default: #e0e0e0]";
+  border-radius: 8px;
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid "[theme:neutralLight, default: #e0e0e0]";
+
+  h2, h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.cardBody {
+  padding: 16px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  padding: 12px 16px;
+
+  .kpiValue {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+
+  > * {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: "[theme:bodySubtext, default: #5c5c5c]";
+    padding: 8px 10px;
+    border-bottom: 1px solid "[theme:neutralLight, default: #e0e0e0]";
+    background: "[theme:neutralLighterAlt, default: #fafafa]";
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid "[theme:neutralLighter, default: #ededed]";
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.rowSelected td {
+  background: "[theme:themeLighterAlt, default: #ebf3fc]";
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.chip_ok { color: #0e700e; background: #f1faf1; border-color: #9fd89f; }
+.chip_warn { color: #8a3707; background: #fff9f0; border-color: #fdcfb4; }
+.chip_err { color: #b10e1c; background: #fdf3f4; border-color: #eeacb2; }
+.chip_info { color: #0f548c; background: #ebf3fc; border-color: #b4d6fa; }
+.chip_muted { color: #424242; background: #f5f5f5; border-color: #d1d1d1; }
+.chip_run { color: #4f52b2; background: #f3f3fd; border-color: #c5c7f2; }
+
+.summaryBox {
+  background: "[theme:themeLighterAlt, default: #f5f9fe]";
+  border: 1px solid "[theme:themeLight, default: #b4d6fa]";
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.dayButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.wizard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.wizardNav {
+  flex: 1 1 240px;
+  max-width: 300px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wizardStep {
+  font: inherit;
+  color: inherit;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover { background: "[theme:neutralLighter, default: #f0f0f0]"; }
+}
+
+.wizardStepActive {
+  background: "[theme:themeLighterAlt, default: #ebf3fc]";
+}
+
+.stepDot {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid "[theme:neutralTertiaryAlt, default: #d1d1d1]";
+  background: "[theme:white, default: #ffffff]";
+}
+
+.stepDotActive {
+  background: "[theme:themePrimary, default: #0f6cbd]";
+  border-color: "[theme:themePrimary, default: #0f6cbd]";
+  color: #ffffff;
+}
+
+.stepDotDone {
+  background: #f1faf1;
+  border-color: #9fd89f;
+  color: #0e700e;
+}
+
+.wizardBody {
+  flex: 999 1 520px;
+  min-width: 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  p { margin: 0; line-height: 1.5; }
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  background: #1f1f1f;
+  color: #f0f0f0;
+  padding: 12px;
+  border-radius: 6px;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 0;
+}
+
+.checkRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid "[theme:neutralLighter, default: #ededed]";
+}
+
+.templateCard {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: "[theme:white, default: #ffffff]";
+  border: 1px solid "[theme:neutralTertiaryAlt, default: #d1d1d1]";
+}
+
+.templateCardActive {
+  border: 2px solid "[theme:themePrimary, default: #0f6cbd]";
+  background: "[theme:themeLighterAlt, default: #ebf3fc]";
+}

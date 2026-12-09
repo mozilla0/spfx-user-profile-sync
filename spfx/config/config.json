@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "ups-sync-admin-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/upsSyncAdmin/UpsSyncAdminWebPart.js",
+          "manifest": "./src/webparts/upsSyncAdmin/UpsSyncAdminWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "UpsSyncAdminWebPartStrings": "lib/webparts/upsSyncAdmin/loc/{locale}.js"
+  }
+}

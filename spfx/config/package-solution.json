@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "entra-ups-sync-admin-client-side-solution",
+    "id": "48108c37-91e4-4e13-8c15-4eca7c008ee4",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "Matthias Hummler",
+      "websiteUrl": "https://github.com/mozilla0/spfx-user-profile-sync",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Entra ID ↔ SharePoint User Profile sync administration"
+      },
+      "longDescription": {
+        "default": "Manage the Entra UPS Sync service: sync profiles, attribute mappings, schedules, run logs and guided setup. Works in SharePoint and Teams."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Entra UPS Sync",
+        "description": "Admin web part for the Entra UPS Sync service",
+        "id": "90a67d0b-2529-47cb-84b7-eca3f941b956",
+        "version": "1.0.0.0"
+      }
+    ],
+    "title": "Entra UPS Sync",
+    "isDomainIsolated": false,
+    "webApiPermissionRequests": [
+      {
+        "resource": "Entra UPS Sync API",
+        "scope": "user_impersonation"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/entra-ups-sync-admin.sppkg"
+  }
+}

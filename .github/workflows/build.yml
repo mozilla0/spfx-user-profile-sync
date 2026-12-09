@@ -1,0 +1,71 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test
+        working-directory: service/tests
+        run: dotnet test
+      - name: Publish
+        run: |
+          dotnet publish service/src/UpsSync.csproj -c Release -o publish
+          cd publish && zip -qr ../upssync-function.zip .
+      - name: ARM-Vorlage erzeugen
+        run: |
+          curl -sL -o bicep https://github.com/Azure/bicep/releases/latest/download/bicep-linux-x64 && chmod +x bicep
+          ./bicep build infra/main.bicep --outfile azuredeploy.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: service
+          path: |
+            upssync-function.zip
+            azuredeploy.json
+
+  spfx:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spfx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: spfx/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spfx
+          path: spfx/sharepoint/solution/*.sppkg
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [ service, spfx ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            upssync-function.zip
+            azuredeploy.json
+            *.sppkg

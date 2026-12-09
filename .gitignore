@@ -1,0 +1,14 @@
+# .NET
+service/**/bin/
+service/**/obj/
+service/src/local.settings.json
+*.zip
+
+# Infrastruktur
+infra/*.json
+!infra/bicepconfig.json
+
+# Allgemein
+.DS_Store
+.vscode/settings.json
+*.log

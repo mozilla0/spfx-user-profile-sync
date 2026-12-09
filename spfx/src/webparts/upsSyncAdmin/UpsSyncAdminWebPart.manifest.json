@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "03553a07-1384-4acc-acca-a2928689e188",
+  "alias": "UpsSyncAdminWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "SharePointFullPage", "TeamsPersonalApp", "TeamsTab"],
+  "supportsThemeVariants": true,
+  "supportsFullBleed": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced", "de-de": "Erweitert" },
+    "title": { "default": "Entra UPS Sync", "de-de": "Entra UPS Sync" },
+    "description": {
+      "default": "Synchronises Entra ID attributes with the SharePoint user profile",
+      "de-de": "Synchronisiert Entra-ID-Attribute mit dem SharePoint User Profile"
+    },
+    "officeFabricIconFontName": "SyncOccurence",
+    "properties": {}
+  }]
+}

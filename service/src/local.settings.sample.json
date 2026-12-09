@@ -1,0 +1,16 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AZURE_FUNCTIONS_ENVIRONMENT": "Development",
+    "AzureWebJobsStorage__accountName": "stupssyncdev",
+    "UPSSYNC_TENANT_ID": "00000000-0000-0000-0000-000000000000",
+    "UPSSYNC_SPO_ADMIN_URL": "https://contoso-admin.sharepoint.com",
+    "UPSSYNC_STORAGE_ACCOUNT": "stupssyncdev",
+    "UPSSYNC_EXTENSION_APP_OBJECT_ID": "",
+    "UPSSYNC_EXTENSION_APP_ID": "",
+    "UPSSYNC_ADMIN_ROLE": "UpsSync.Admin",
+    "UPSSYNC_AUTH_DISABLED": "true"
+  },
+  "Host": { "CORS": "https://contoso.sharepoint.com", "CORSCredentials": false }
+}
