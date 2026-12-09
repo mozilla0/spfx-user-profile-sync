@@ -1,0 +1,1 @@
+# spfx-user-profile-sync
